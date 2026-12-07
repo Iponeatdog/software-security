@@ -35,6 +35,7 @@ def upload():
     if not name or name != f.filename:
         return {"error": "bad filename"}, 400
     f.save(os.path.join(UPLOAD_DIR, name))
+    return {"saved": name}, 200
 
 @app.route("/files/<name>")
 def files(name):
